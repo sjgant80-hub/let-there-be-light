@@ -1,0 +1,21 @@
+Let there be light
+Built by Kar for AI Native Solutions. MIT licence, copyright holder Simon Gant.
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
+The cube, the femto, the block array and the dot protocol are from his white paper and his dot-protocol and hypercube
+notes. src/dots.mjs and src/cube.mjs are the estate's own code over his design. vendor/konomigami is his fold
+algebra, vendored byte for byte and pinned by SHA-256 in vendor/konomigami/SOURCE.json. vendor/light is LIGHT, from the
+same architecture, with its own NOTICE.
+
+Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC. The mind-law ideas are drawn from his
+papers, published as open defensive prior art:
+  "The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle," February 2026
+  "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026
+  "Dream State Architecture: GEP-Guided Memory Consolidation and Entropy Regulation in Artificial Consciousness
+   Systems," 2025
+  "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2, 2026
+  "GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps," 2025
+src/gep.mjs, src/dream.mjs and src/ethics.mjs are the estate's own small illustrations of the shape of those ideas.
+They are not his implementations, and the credit is not an endorsement.
+
+vendor/house is the house kit of sjgant80-hub/house-standard. vendor/light/sha256.mjs is SHA-256 (FIPS 180-4).

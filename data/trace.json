@@ -1,0 +1,82 @@
+{
+ "v": "let-there-be-light-trace/1",
+ "source": {
+  "repo": "sjgant80-hub/emergent-language",
+  "commit": "916e3ca",
+  "file": "data/run.json",
+  "page": "https://sjgant80-hub.github.io/emergent-language/"
+ },
+ "sealDigest": "cae6c03308d763b70abdea921e29d6c29e74eac0c17d339a78b6cfef2885e2e8",
+ "english": "a hollow still gold ring",
+ "meaning": {
+  "shape": "ring",
+  "color": "gold",
+  "motion": "still",
+  "fill": "hollow"
+ },
+ "signs": {
+  "shape": {
+   "ring": "●",
+   "star": "〜",
+   "wave": "┃",
+   "leaf": "♡"
+  },
+  "color": {
+   "gold": "●",
+   "blue": "〜",
+   "green": "┃"
+  },
+  "motion": {
+   "still": "●",
+   "rising": "〜",
+   "falling": "┃"
+  },
+  "fill": {
+   "hollow": "●",
+   "solid": "〜"
+  }
+ },
+ "ligatures": {
+  "shape=ring,color=gold": "♡",
+  "shape=star,color=blue": "◐",
+  "shape=wave,color=green": "空",
+  "shape=leaf,color=gold": "響"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "code": "●●\n●●",
+   "nested": false,
+   "cells": 4,
+   "codeBytes": 13,
+   "englishBytes": 24,
+   "guess": {
+    "shape": "ring",
+    "color": "gold",
+    "motion": "still",
+    "fill": "hollow"
+   },
+   "correct": true
+  },
+  {
+   "round": 3,
+   "code": "♡\n●●",
+   "nested": true,
+   "cells": 3,
+   "codeBytes": 10,
+   "englishBytes": 24,
+   "guess": {
+    "shape": "ring",
+    "color": "gold",
+    "motion": "still",
+    "fill": "hollow"
+   },
+   "correct": true
+  }
+ ],
+ "outsider": {
+  "accuracy": 0,
+  "withoutTable": 0,
+  "shown": 16
+ }
+}

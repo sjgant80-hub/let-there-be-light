@@ -1,0 +1,86 @@
+{
+ "witness": "v0.6",
+ "total": 226,
+ "killed": 226,
+ "clean": true,
+ "files": {
+  "src/organs.mjs": {
+   "total": 30,
+   "killed": 30,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/credit.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/dots.mjs": {
+   "total": 41,
+   "killed": 41,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/cube.mjs": {
+   "total": 1,
+   "killed": 1,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/spine.mjs": {
+   "total": 16,
+   "killed": 16,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/gep.mjs": {
+   "total": 8,
+   "killed": 8,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/dream.mjs": {
+   "total": 8,
+   "killed": 8,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/ethics.mjs": {
+   "total": 17,
+   "killed": 17,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/cost.mjs": {
+   "total": 6,
+   "killed": 6,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/experiments.mjs": {
+   "total": 35,
+   "killed": 35,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 58,
+   "killed": 58,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/konomigami/**": "Thomas Frumkin's fold algebra, vendored byte for byte (pinned in vendor/konomigami/SOURCE.json, and the 13-symbol alphabet in src/dots.mjs is held to it by a test); gated upstream in konomigami-lib",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue"
+ }
+}

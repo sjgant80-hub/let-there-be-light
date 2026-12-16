@@ -1,0 +1,22 @@
+{
+ "v": "let-there-be-light-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/claims.mjs": "14823ec7d6983526e3c70b77fa3146668f18f9f0ca4ab83292ecd25a5f2d72f9",
+  "src/cost.mjs": "9771b04f677524362a5cd14d0ca89d06ecc4c31c053d445d329e66bf268cbdab",
+  "src/credit.mjs": "bdada93f3655c442769a5e03fb55168047f8c772eb99c2d4501288770cadbe9c",
+  "src/cube.mjs": "e37e159569345d063658f83a8e9a920955f2a9dd2da39b90dd2f92306307a24f",
+  "src/dots.mjs": "48d3b3587b81a38bee8cf7cc28f5c8619ff6f8e6a0623e25c63a854c0a6c5a52",
+  "src/dream.mjs": "491ea653d4e2bcd093da95fd369580562adce9a10d96dd50ff6e52aaae195f04",
+  "src/ethics.mjs": "6b7b9c52bd0147846dd95c054da585d1090f4d1aae64de19113b54dcaf51ff73",
+  "src/experiments.mjs": "b02ac15aeb006a5d867aca491be66cef8caffa990272d87c090b0b804cbdf2e1",
+  "src/gep.mjs": "679db4638014dff393c322f7b3d997d6168d34e9462d5fb774974b922181c83f",
+  "src/organs.mjs": "fcab849b3c69232d9c214986d1270a7cc117b41540bdc263fc817b248042e473",
+  "src/spine.mjs": "aa5d0d12256d56b57b92c26ecadd0b6cdd40d0acfecfa65f3a0c7887bea95573",
+  "CLAIMS.md": "e032e2eec6a06109aabf4dd6fffc5fc7b56d7a8ed8cb3d37e99a18be5ef43fbd",
+  "data/status.json": "93df5ce0b1fb0c531ac19d4bafe55e6882b89c1416745ea848206193bdefae40",
+  "data/trace.json": "9c44194b2818dc9ab22ab86d2e6d3453c6214612e53c30f1ef38726cc768a1da",
+  "data/cube.json": "003225d7462f86dbb1e000c9ff6e87d2f8f84cde4ef4b3940af6a1aa331d3052",
+  "scripts/run.mjs": "54118dd8f56b04240e9ba47b41c0d212ce1b50ba97488a94fbffe9dc3851a9fd"
+ }
+}

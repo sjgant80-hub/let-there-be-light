@@ -1,0 +1,15 @@
+{
+  "name": "let-there-be-light",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "One AI organism, organ by organ: every part shown at the status its own record earned. A page that re-runs its own claims.",
+  "license": "MIT",
+  "author": "Simon Gant <sjgant80-hub@users.noreply.github.com>",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "page": "node scripts/make-page.mjs",
+    "seal": "node scripts/seal.mjs",
+    "run": "node scripts/run.mjs"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "v": "let-there-be-light-cube/1",
+ "source": { "repo": "sjgant80-hub/femto-cube", "commit": "a73801a", "file": "src/router.mjs", "page": "https://sjgant80-hub.github.io/femto-cube/" },
+ "note": "The eight corners and twelve wires are femto-cube's own, copied from its router. The corners' compass names come from this page's cube kernel. The lane scores are the round-five results on fresh test items.",
+ "vertices": [
+  { "name": "featurize", "kind": "code", "role": "turns text into numbers" },
+  { "name": "femto-commit", "kind": "femto", "role": "names the type of a commit", "lane": { "femto": 45.8, "frontier": 70.0, "teacher": 58.8 } },
+  { "name": "femto-scaffold", "kind": "femto", "role": "picks a project's stack and shape", "lane": { "femto": 86.5, "frontier": 100, "teacher": 100 } },
+  { "name": "template", "kind": "code", "role": "writes the project's files" },
+  { "name": "femto-config", "kind": "femto", "role": "checks a configuration file", "lane": { "femto": 98.4, "frontier": 100, "teacher": 87.3 } },
+  { "name": "semver", "kind": "code", "role": "chooses the version bump" },
+  { "name": "manifest", "kind": "code", "role": "writes the manifest" },
+  { "name": "assemble", "kind": "code", "role": "puts the release together" }
+ ],
+ "wires": [
+  [0, 1, "texts"], [0, 2, "text"], [0, 4, "text"], [1, 3, "labels"], [1, 5, "labels"], [2, 3, "label"],
+  [2, 6, "label"], [4, 5, "label"], [4, 6, "label"], [3, 7, "files"], [5, 7, "release"], [6, 7, "manifest"]
+ ],
+ "gate": { "name": "the gate", "role": "closed labels, a confidence floor, an exact re-check of the config, a contradiction scan; any finding refuses the answer", "credit": "gary" }
+}

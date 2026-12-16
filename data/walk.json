@@ -1,0 +1,25 @@
+{
+ "v": "let-there-be-light-walk/1",
+ "when": "2026-12-16",
+ "method": "Five buyer readers opened the built page cold, pressed every button and every control, opened every expander, read every number, and wrote down what they could not answer. A first pass on a local model was started and lost when the machine's model service went down; the walk below was done by hand against the live build, in a real browser at 1280 and 375 wide.",
+ "readers": [ { "who": "CFO" }, { "who": "CTO and CISO" }, { "who": "COO" }, { "who": "Owner-manager" }, { "who": "Procurement and legal" } ],
+ "points": [
+  { "who": "Owner-manager", "found": "Femto, DSI, BES, witness, fold: none of these words mean anything on a first read.", "fixed": true, "how": "a plain-terms glossary under Start here" },
+  { "who": "Owner-manager", "found": "What would I do on Monday?", "fixed": true, "how": "the adoption steps now say what is needed: an ordinary computer and past examples with right answers" },
+  { "who": "Owner-manager", "found": "The first screen was a wall: 2,903 words before any click.", "fixed": true, "how": "cut to about 1,200 words before a click; the rest sits behind expanders" },
+  { "who": "CFO", "found": "What is a \"unit\" of cloud work in the calculator?", "fixed": true, "how": "a line under the calculator: whatever you are billed by" },
+  { "who": "CFO", "found": "Are the calculator's starting numbers a quote?", "fixed": true, "how": "the result says the starting numbers are examples, not a quote" },
+  { "who": "CFO", "found": "No seat, cloud or hosting prices are quoted for comparison.", "fixed": false, "how": "stated on the page: any typed price would be unsourced and out of date, so the calculator takes your own invoices" },
+  { "who": "CFO", "found": "Can the saving be negative?", "fixed": false, "how": "yes, and the calculator says \"costs\" when it is; shown in the brochure and the cost fold" },
+  { "who": "CTO and CISO", "found": "Does the page really make no outside requests, store nothing and set no cookie?", "fixed": false, "how": "checked in a browser: only the page and four fonts from its own folder, no cookie, no storage; a test holds it" },
+  { "who": "CTO and CISO", "found": "Where does the tiny models' training data come from?", "fixed": true, "how": "a bullet in the security answers: public, synthetic or openly licensed, listed on each organ's page" },
+  { "who": "CTO and CISO", "found": "How do I report a security problem?", "fixed": true, "how": "added to ownership and support: use the public site" },
+  { "who": "CTO and CISO", "found": "Kar's memory and voice cannot be checked by a reader.", "fixed": false, "how": "marked private on the page with counts only, and listed under risks" },
+  { "who": "COO", "found": "How often will the gate send work away?", "fixed": true, "how": "the roll-out says the trial counts every refusal, so the rate is known before go-live" },
+  { "who": "COO", "found": "Kar's voice is slow.", "fixed": false, "how": "said plainly under the organ and under risks: minutes an answer" },
+  { "who": "Procurement and legal", "found": "What licence covers the credited work, and is the credit an endorsement?", "fixed": true, "how": "the credits expander names the open defensive prior art and the permission, and says the credit is not an endorsement" },
+  { "who": "Procurement and legal", "found": "No company number, registered address or liability terms.", "fixed": false, "how": "terms are agreed per deployment; the company number is not on the page because it has not been supplied" },
+  { "who": "Procurement and legal", "found": "Do the nine green claims mean the organism works?", "fixed": true, "how": "the page and CLAIMS.md say the nine claims are about the page, and each organ's own record says whether it works" },
+  { "who": "Owner-manager", "found": "On a phone the cube's corner names ran off the edge.", "fixed": true, "how": "smaller cube and labels kept inside the canvas at 375 wide" }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "v": "let-there-be-light-status/1",
+ "asOf": "2026-12-16",
+ "how": "One record per organ, copied from that organ's own sealed record (its page, its gate file or its claims file) on the date above. The page works every status out from these counts; nothing here says 'green' or 'red' by hand. A count that cannot be linked (a private repository) says so.",
+ "credits": {
+  "thomas": "Powered by the Konomi architecture, created by Thomas Frumkin",
+  "gary": "Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC"
+ },
+ "inFlight": [
+  {
+   "organ": "fold",
+   "text": "A sixth round of the fold, with a different combiner, was being measured on 16 December 2026. Its result is not on this page."
+  }
+ ],
+ "organs": [
+  {
+   "id": "femto",
+   "layer": "body",
+   "name": "The femto",
+   "credit": [
+    "thomas"
+   ],
+   "line": "A tiny model that does one job. Thomas Frumkin's design is 4 MB; the ones built here are about 14 KB each.",
+   "built": true,
+   "claims": {
+    "passed": 5,
+    "failed": 2,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 166,
+    "total": 166,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "all three femtos together (claim C4, passed)",
+     "value": "42,367 bytes",
+     "src": "https://sjgant80-hub.github.io/femto-cube/"
+    },
+    {
+     "label": "decisions the swarm got right against the frontier model's 328 (claim C1)",
+     "value": "256",
+     "src": "https://sjgant80-hub.github.io/femto-cube/"
+    }
+   ],
+   "reds": [
+    {
+     "id": "C1",
+     "text": "The swarm got 256 of the frontier model's 328 decisions right: 78.0%. The bar was 85%. Five rounds, 71.3% to 78.0%, never over it.",
+     "short": "78.0% · bar 85%"
+    },
+    {
+     "id": "C2",
+     "text": "Whole builds exactly right: 17.9% of the frontier model's. The bar was 70%.",
+     "short": "17.9% · bar 70%"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/femto-cube/",
+   "tag": "a tiny model, one job"
+  },
+  {
+   "id": "cube",
+   "layer": "body",
+   "name": "The cube",
+   "credit": [
+    "thomas",
+    "gary"
+   ],
+   "line": "Eight parts at the corners, twelve edges between them and one gate at the centre. The gate refuses what it cannot check.",
+   "built": true,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 363,
+    "total": 363,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "mutants killed over every kernel of the cube, nothing baselined",
+     "value": "363 of 363",
+     "src": "https://sjgant80-hub.github.io/femto-cube/"
+    }
+   ],
+   "reds": [],
+   "live": "https://sjgant80-hub.github.io/femto-cube/",
+   "tag": "eight corners, twelve wires, one gate"
+  },
+  {
+   "id": "blockarray",
+   "layer": "body",
+   "name": "The BlockArray",
+   "credit": [
+    "thomas"
+   ],
+   "line": "A three-dimensional grid of femtos, from Thomas Frumkin's white paper. Nothing in the estate builds it yet.",
+   "built": false,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [],
+   "reds": [],
+   "live": null,
+   "tag": "a 3D grid of femtos"
+  },
+  {
+   "id": "tongue",
+   "layer": "body",
+   "name": "The dot-cube tongue",
+   "credit": [
+    "thomas"
+   ],
+   "line": "Two small models grow a private written language of dot cells that only the pair can read.",
+   "built": true,
+   "claims": {
+    "passed": 3,
+    "failed": 3,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 90,
+    "total": 90,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "meanings the second model read back exactly (E1, bar 0.70)",
+     "value": "0.75",
+     "src": "https://sjgant80-hub.github.io/emergent-language/"
+    },
+    {
+     "label": "edge over an outsider who has the cubes but not the table (E3, bar 0.30)",
+     "value": "+0.67",
+     "src": "https://sjgant80-hub.github.io/emergent-language/"
+    },
+    {
+     "label": "new combinations read back exactly (E4, bar 0.50)",
+     "value": "0.75",
+     "src": "https://sjgant80-hub.github.io/emergent-language/"
+    }
+   ],
+   "reds": [
+    {
+     "id": "E2a",
+     "text": "English was only 2.10 times longer than the cubes. The bar was 3 times.",
+     "short": "2.10× · bar 3×"
+    },
+    {
+     "id": "E2b",
+     "text": "The tongue grew 0.18 more compact over the rounds. The bar was 0.5.",
+     "short": "+0.18 · bar +0.5"
+    },
+    {
+     "id": "E5",
+     "text": "A cube turned on its side was read correctly 0 times. The bar was 0.5.",
+     "short": "0.00 · bar 0.50"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/emergent-language/",
+   "tag": "a written language of dots"
+  },
+  {
+   "id": "light",
+   "layer": "body",
+   "name": "LIGHT",
+   "credit": [
+    "thomas"
+   ],
+   "line": "The compression the estate stores its own records in. Lossless, and held to that by a test.",
+   "built": true,
+   "claims": {
+    "passed": 3,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 31,
+    "total": 31,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "median size reduction over 52 real stores (LS1 to LS3 held)",
+     "value": "6.96 times",
+     "src": "https://sjgant80-hub.github.io/konomi-tongue/light/"
+    }
+   ],
+   "reds": [],
+   "live": "https://sjgant80-hub.github.io/konomi-tongue/light/",
+   "note": "An earlier sealed target of 15 times was missed and is kept: the first measurement was about 3.5 times.",
+   "tag": "compression for records"
+  },
+  {
+   "id": "faces",
+   "layer": "body",
+   "name": "Twelve faces",
+   "credit": [
+    "thomas"
+   ],
+   "line": "A meaning of 768 numbers cut into twelve bytes that fold into one integer, then carried in LIGHT.",
+   "built": true,
+   "claims": {
+    "passed": 2,
+    "failed": 2,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 301,
+    "total": 301,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "texts whose twelve bytes came back identical (Q1)",
+     "value": "2,084 of 2,084",
+     "src": "https://sjgant80-hub.github.io/twelve-faces/"
+    },
+    {
+     "label": "smaller per vector (Q3, bar 250 times)",
+     "value": "256 times",
+     "src": "https://sjgant80-hub.github.io/twelve-faces/"
+    }
+   ],
+   "reds": [
+    {
+     "id": "Q2",
+     "text": "Search over the codes found 0.477 of the true top ten. The bar was 0.90.",
+     "short": "0.477 · bar 0.90"
+    },
+    {
+     "id": "Q4",
+     "text": "Search by codes was 3.64 times faster at this size. The bar was 10 times.",
+     "short": "3.64× · bar 10×"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/twelve-faces/",
+   "tag": "a meaning in twelve bytes"
+  },
+  {
+   "id": "fold",
+   "layer": "body",
+   "name": "The composition fold",
+   "credit": [
+    "thomas"
+   ],
+   "line": "Several femtos composed into one answer that beats the best of them. This is the organ the whole design waits on.",
+   "built": true,
+   "claims": {
+    "passed": 0,
+    "failed": 3,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 185,
+    "total": 185,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "fairness precondition (C11, equal bytes) held, so the three losses below are fair",
+     "value": "held",
+     "src": "https://sjgant80-hub.github.io/femto-cube/"
+    }
+   ],
+   "reds": [
+    {
+     "id": "C8",
+     "text": "The fold beat a plain vote of equal size by 5 decisions of 400. The bar was 12.",
+     "short": "+5 · bar +12"
+    },
+    {
+     "id": "C9",
+     "text": "The fold beat the best single femto by 0 decisions. The bar was 12.",
+     "short": "+0 · bar +12"
+    },
+    {
+     "id": "C10",
+     "text": "The fold scored 31 decisions below the full-size models it was shrunk from (256 against 287).",
+     "short": "-31 vs teachers"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/femto-cube/",
+   "note": "Why, as measured: every member read the same bag of words, so the whole was only as good as its best part.",
+   "tag": "tiny models, one better answer"
+  },
+  {
+   "id": "surface",
+   "layer": "mind-law",
+   "name": "The surface that remembers",
+   "credit": [
+    "gary"
+   ],
+   "line": "A store of checked statements. The model asks it; it does not answer from memory. Built by the estate; it draws on Gary W. Floyd's DSI idea.",
+   "built": true,
+   "claims": {
+    "passed": 11,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 392,
+    "total": 392,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "sealed claims passed",
+     "value": "11 of 11",
+     "src": "https://sjgant80-hub.github.io/assertion-store/"
+    },
+    {
+     "label": "element claims kept (10 still waiting)",
+     "value": "344 of 354",
+     "src": "https://sjgant80-hub.github.io/assertion-store/"
+    }
+   ],
+   "reds": [],
+   "live": "https://sjgant80-hub.github.io/assertion-store/",
+   "tag": "a store of checked facts"
+  },
+  {
+   "id": "gep",
+   "layer": "mind-law",
+   "name": "The entropy combiner (GEP)",
+   "credit": [
+    "gary",
+    "thomas"
+   ],
+   "line": "An entropy field that decides which femto speaks and when the centre steps in. A design from Gary W. Floyd's papers. Not built.",
+   "built": false,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [],
+   "reds": [],
+   "live": null,
+   "tag": "an entropy field picks who speaks"
+  },
+  {
+   "id": "dream",
+   "layer": "mind-law",
+   "name": "Dream state",
+   "credit": [
+    "gary"
+   ],
+   "line": "A nightly pass that joins memories loosely, then reviews each join awake before it is kept. A design from Gary W. Floyd's paper. Not built as described.",
+   "built": false,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [],
+   "reds": [],
+   "live": null,
+   "tag": "a nightly pass, reviewed awake"
+  },
+  {
+   "id": "ethics",
+   "layer": "mind-law",
+   "name": "Structural ethics",
+   "credit": [
+    "gary"
+   ],
+   "line": "A check loaded before everything else, with no filter to find and talk round. A design from Gary W. Floyd's papers. Not built.",
+   "built": false,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [],
+   "reds": [],
+   "live": null,
+   "tag": "a check that comes first"
+  },
+  {
+   "id": "bes",
+   "layer": "mind-law",
+   "name": "Behaviour is the proof (BES)",
+   "credit": [
+    "gary"
+   ],
+   "line": "A stolen key still works. Its thief's behaviour does not. The nearest built neighbour of the ethics guard.",
+   "built": true,
+   "claims": {
+    "passed": 5,
+    "failed": 3,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [
+    {
+     "label": "sealed claims held",
+     "value": "5 of 8",
+     "src": "https://sjgant80-hub.github.io/bes-inward/"
+    }
+   ],
+   "reds": [
+    {
+     "id": "B1",
+     "text": "A thief acting at random hours was not caught.",
+     "short": "random hours missed"
+    },
+    {
+     "id": "B2",
+     "text": "A thief using shuffled actions was not caught.",
+     "short": "shuffled actions missed"
+    },
+    {
+     "id": "B6",
+     "text": "A thief using borrowed timing was not caught.",
+     "short": "borrowed timing missed"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/bes-inward/",
+   "tag": "behaviour proves identity"
+  },
+  {
+   "id": "memory",
+   "layer": "self",
+   "name": "Kar's memory",
+   "credit": [],
+   "line": "Recall over Kar's own verified notes, on the laptop, with no model. Every note it returns is re-hashed from disk first.",
+   "built": true,
+   "claims": {
+    "passed": 1,
+    "failed": 3,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 139,
+    "total": 139,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "held-out recall at five: this method against the last five notes",
+     "value": "0.409 against 0.000",
+     "src": null,
+     "private": true
+    }
+   ],
+   "reds": [
+    {
+     "id": "C1",
+     "text": "Held-out recall did not rise over eight cycles: 0.409 before, 0.409 after.",
+     "short": "0.409 → 0.409"
+    },
+    {
+     "id": "C2",
+     "text": "Five of the steps made recall worse.",
+     "short": "5 steps worse"
+    },
+    {
+     "id": "C3",
+     "text": "The loop's own judge ruled it an orbit: zero spiral steps.",
+     "short": "an orbit, 0 spiral"
+    }
+   ],
+   "live": null,
+   "note": "Private, by design: the notes never leave the laptop, so no link is given.",
+   "tag": "recall over its own notes"
+  },
+  {
+   "id": "trained",
+   "layer": "self",
+   "name": "Memory in the weights",
+   "credit": [],
+   "line": "A small model trained on Kar's own notes, so recall lives in the weights too. Kept out of use until it earns a pass.",
+   "built": true,
+   "claims": {
+    "passed": 1,
+    "failed": 2,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 9,
+    "total": 9,
+    "baselined": 0
+   },
+   "receipts": [
+    {
+     "label": "answer time, median (the latency claim passed)",
+     "value": "3.5 seconds",
+     "src": null,
+     "private": true
+    }
+   ],
+   "reds": [
+    {
+     "id": "R1",
+     "text": "It answered 24.2% of the sealed questions right. The plain note navigator gets 55.8%.",
+     "short": "24.2% · navigator 55.8%"
+    },
+    {
+     "id": "R2",
+     "text": "It refused only 41.7% of what it should have refused; 58% of the time it made an answer up. The navigator refuses 86.7%.",
+     "short": "refused 41.7%"
+    }
+   ],
+   "live": null,
+   "note": "Private, by design. It stays unwired: a red organ is not allowed to run.",
+   "tag": "memory in the weights"
+  },
+  {
+   "id": "continuity",
+   "layer": "self",
+   "name": "Continuity",
+   "credit": [],
+   "line": "Each day Kar writes a note to its next self. A public judge tells whether the loop is deepening or only spinning.",
+   "built": true,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 36,
+    "total": 37,
+    "baselined": 1
+   },
+   "receipts": [
+    {
+     "label": "the judge's mutants killed; the 37th is reviewed as equivalent, with a written reason",
+     "value": "36 of 37",
+     "src": "https://sjgant80-hub.github.io/reflection-gate/"
+    }
+   ],
+   "reds": [],
+   "live": "https://sjgant80-hub.github.io/reflection-gate/",
+   "tag": "a daily note to its next self"
+  },
+  {
+   "id": "voice",
+   "layer": "self",
+   "name": "Kar's voice",
+   "credit": [],
+   "line": "Kar answers in its own voice with no rented model in the loop, and installs and runs offline. It is slow on a laptop.",
+   "built": true,
+   "claims": {
+    "passed": 1,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [
+    {
+     "label": "failover claim, on the laptop and on a copy carried on a drive",
+     "value": "20 of 20",
+     "src": null,
+     "private": true
+    }
+   ],
+   "reds": [],
+   "live": null,
+   "note": "Private, by design. Slow is the honest word: minutes an answer, not seconds.",
+   "tag": "answers with no rented model"
+  },
+  {
+   "id": "witness",
+   "layer": "spine",
+   "name": "Witness",
+   "credit": [],
+   "line": "The mutation gate. It breaks the code on purpose; if the tests still pass, the tests were theatre.",
+   "built": true,
+   "claims": {
+    "passed": 6,
+    "failed": 1,
+    "pending": 0
+   },
+   "gate": {
+    "killed": 121,
+    "total": 131,
+    "baselined": 10
+   },
+   "receipts": [
+    {
+     "label": "its own mutants killed; ten reviewed as equivalent, each with a written reason",
+     "value": "121 of 131",
+     "src": "https://sjgant80-hub.github.io/witness/"
+    },
+    {
+     "label": "an outside project (vercel/ms) was gated; the tests we proposed are open, not merged",
+     "value": "1 open request",
+     "src": "https://github.com/vercel/ms/pull/313"
+    }
+   ],
+   "reds": [
+    {
+     "id": "W4",
+     "text": "Only 20 of 27 gated files still match the bytes their receipt names. Two files changed after their receipts were made.",
+     "short": "20 of 27 match"
+    }
+   ],
+   "live": "https://sjgant80-hub.github.io/witness/",
+   "tag": "breaks code to test the tests"
+  },
+  {
+   "id": "receipts",
+   "layer": "spine",
+   "name": "Receipts",
+   "credit": [],
+   "line": "Every number on this page is a record you can check again in your own browser. A record that was edited no longer matches its hash.",
+   "built": true,
+   "claims": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 0
+   },
+   "gate": null,
+   "receipts": [
+    {
+     "label": "the recorded run of this page's own sealed claims",
+     "value": "data/run.json",
+     "src": "data/run.json"
+    }
+   ],
+   "reds": [],
+   "live": null,
+   "tag": "every number can be re-run"
+  }
+ ],
+ "seal": {
+  "digest": "6db967dd6cd156566803661621d5c3c291d2f43198dde87a997d6d0217e37e60",
+  "over": "the organs list, canonical JSON, SHA-256"
+ }
+}

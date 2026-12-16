@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let there be light</title>
+<meta name="description" content="One AI organism that runs on your own hardware, organ by organ. Every part shows only what it has earned: green where it passed, red where it failed, plain design where nothing is built. Every number is a record you can re-run in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/*HOUSE_CSS*/
+/* this page's own parts: they use the house tokens and nothing else */
+h3.layer{font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,30px);margin:56px 0 0;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+h3.layer span{font:500 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+h3.layer + .stack{margin-top:14px}
+.more{flex-basis:100%;margin-top:6px}
+.more summary{font:500 11.5px/1.4 var(--mono);color:var(--muted);cursor:pointer;letter-spacing:.04em;padding:6px 0}
+.more summary:hover{color:var(--cyan)}
+.more h5{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.more ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px}.more li{margin:4px 0}.more li.rd{color:var(--ink)}.more li.rd b{color:var(--red)}
+.more p{color:var(--soft);font-size:14px;margin:8px 0}
+.steps{margin:44px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:18px 20px 18px 62px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);color:var(--soft);font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;font:700 26px/1 var(--mono);color:var(--cyan)}
+.steps li b{color:var(--ink)}.steps a{color:var(--cyan)}
+#cubeCanvas{display:block;width:100%;height:clamp(300px,52vw,430px);border:1px solid var(--line2);border-radius:14px;background:radial-gradient(90% 90% at 50% 40%,#0a1826,#040b13);touch-action:none;cursor:grab}
+.key i.c1{background:var(--red)}.key i.c2{background:var(--gold)}.key i.c3{background:var(--cyan)}.key i.c4{background:var(--cyan-dim)}
+.trace{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.trace li{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:rgba(2,7,12,.5)}
+.trace h5{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.trace p{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.trace p.big,.big{font:600 clamp(20px,3vw,28px)/1.2 var(--display);color:var(--ink);margin:0}
+.tbl{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
+.pill{display:inline-flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:0 8px 8px 0;font:500 13px var(--mono);color:var(--ink)}
+.pill i{font-style:normal;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.pill s{color:var(--red);text-decoration:none}.pill.bad{border-color:rgba(255,107,107,.45)}
+.cells{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#040b13;min-width:64px}
+.cell b{font-size:20px;color:var(--ink)}.cell i{font:500 10px var(--mono);color:var(--muted);font-style:normal}
+.cell svg{width:46px;height:62px}.cellsvg{display:block}
+.br{flex-basis:100%;height:0}
+.bars{display:grid;gap:8px;margin:0 0 12px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 78px;gap:10px;align-items:center;font:500 12.5px var(--mono);color:var(--soft)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--cyan-dim)}.bar.on i{background:var(--cyan)}.bar.on span{color:var(--cyan)}
+.bar b{font-weight:500;text-align:right;color:var(--muted)}
+.glass ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14px}.glass li{margin:5px 0}
+.glass p{color:var(--soft);font-size:14.5px;margin:10px 0 0}
+.glass p b{color:var(--ink)}
+.glass input[type=range]{padding:0;min-height:28px;width:200px}
+.glass input[type=checkbox]{min-height:0;width:18px;height:18px}
+.glass label.chk{flex-direction:row;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--soft)}
+.glass input[type=number]{width:120px}
+.glass + .glass{margin-top:22px}
+.out p{margin:8px 0 0}
+.fold{max-width:860px;margin:18px 0 0;border:1px solid var(--line2);border-radius:14px;background:#040b13}
+.fold>summary{font:500 13px/1.4 var(--mono);color:var(--soft);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+ ";color:var(--cyan)}.fold[open]>summary::before{content:"– "}
+.fold>.in{padding:0 22px 22px;color:var(--soft);font-size:15px;line-height:1.65}
+.fold h4{font-family:var(--display);font-weight:500;font-size:20px;color:var(--ink);margin:24px 0 6px}
+.fold p{margin:0 0 12px}.fold ul,.fold ol{margin:8px 0 14px;padding-left:20px}.fold li{margin:6px 0}.fold b{color:var(--ink)}.fold a{color:var(--cyan)}
+.fold table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}.fold th,.fold td{border-bottom:1px solid var(--line2);padding:9px 8px;text-align:left;vertical-align:top}.fold th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fold .scroll{overflow-x:auto}
+.inflight{margin:22px 0 0;border:1px dashed rgba(255,207,106,.4);border-radius:12px;padding:14px 18px;color:var(--soft);font-size:14.5px;max-width:760px}
+.inflight b{color:var(--gold)}
+.wall svg{width:100%;height:auto}
+#blueprint svg{width:100%;height:auto;display:block;margin-top:34px;border:1px solid var(--line2);border-radius:14px;background:#040b13}
+.cap{font:500 12px/1.6 var(--mono);color:var(--muted);margin:10px 0 0;max-width:70ch}
+.rolerow .nm span{flex-basis:100%}
+.sep::before{content:"\00b7";margin:0 .4em;color:var(--muted);font-style:normal}
+.tag .sep::before{margin:0 .25em}
+@media(max-width:560px){.bar{grid-template-columns:96px minmax(0,1fr) 64px}.glass input[type=range]{width:100%}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is a claim of this page or one of its organs: cyan when it passed, red when it failed, gold when it is only a design."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions<i class="sep"></i>Let there be light</p>
+    <h1>Let there be light, <em>proven.</em></h1>
+    <p class="sub">One AI organism that runs on your own hardware. Each part shows only what it has earned: passed, failed, or still a design.</p>
+    <div class="cta"><a class="btn primary" href="#organism">See the organism →</a><a class="btn ghost" href="#start">Start here</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">One mind, in <em>four</em> parts.</h2>
+        <div class="acts">
+      <div class="act lift reveal"><span class="num">BODY</span><h3>Tiny models, one cube</h3><p>Kilobyte models at a cube’s corners, speaking in dots. Konomi, by Thomas Frumkin.</p></div>
+      <div class="act lift reveal"><span class="num">MIND-LAW</span><h3>Where intelligence lives</h3><p>Gary W. Floyd’s DSI: intelligence in a surface of checked facts. Mostly design.</p></div>
+      <div class="act lift reveal"><span class="num">SELF</span><h3>Kar</h3><p>The builder that remembers, and answers with no rented model.</p></div>
+      <div class="act lift reveal"><span class="num">SPINE</span><h3>Witness and receipts</h3><p>Code broken on purpose to test the tests. Every number re-runs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">The failures are shown <em>first.</em></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+    <p class="cap" id="gateLine">Sealing now.</p>
+  </div>
+</section>
+
+<section class="pad" id="organism">
+  <div class="wrap">
+    <p class="kline reveal">The organism</p>
+    <h2 class="claim reveal">Every organ, <em>as it really stands.</em></h2>
+    <div class="chips" style="margin-top:28px"><span class="tag cy">passed</span><span class="tag rd">failed<i class="sep"></i>kept</span><span class="tag gd">design</span><span class="tag off">gate</span></div>
+    <h3 class="layer">Body <span>Powered by the Konomi architecture, created by Thomas Frumkin</span></h3>
+    <div class="stack" id="organBody">Sealing now.</div>
+    <p class="inflight" id="inFlight">Sealing now.</p>
+    <h3 class="layer">Mind-law <span>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC</span></h3>
+    <div class="stack" id="organMind">Sealing now.</div>
+    <h3 class="layer">Self <span>Kar</span></h3>
+    <div class="stack" id="organSelf">Sealing now.</div>
+    <h3 class="layer">Spine <span>Witness</span></h3>
+    <div class="stack" id="organSpine">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four things to do, <em>four minutes.</em></h2>
+    <ol class="steps reveal">
+      <li><b>Read the red first.</b> Every red tag above is a failed claim. <a href="#organism">Organism</a></li>
+      <li><b>Turn the cube.</b> Drag it, click a corner. <a href="#cube">Cube</a></li>
+      <li><b>Follow one line.</b> A ring, in dots, then without the table. <a href="#trace">Trace</a></li>
+      <li><b>Try to cheat.</b> Edit a record: two walls refuse it. <a href="#proof">Proof</a></li>
+    </ol>
+    <details class="fold reveal"><summary>Words used on this page, in plain terms</summary><div class="in"><ul>
+      <li><b>Femto:</b> a tiny model, a few kilobytes, that does one job. Thomas Frumkin’s design is four megabytes; the ones built here are about fourteen kilobytes each.</li>
+      <li><b>Cube:</b> eight corners joined by twelve wires, with a gate at the centre. Each corner can itself be a cube.</li>
+      <li><b>Tongue:</b> a written language of dot cells that two models grew between them. Only a reader holding their table can read it.</li>
+      <li><b>LIGHT:</b> the compression the estate stores its own records in. It loses nothing.</li>
+      <li><b>Fold (composition fold):</b> the idea that several tiny models together beat the best one of them. So far it has not.</li>
+      <li><b>Large cloud model, or frontier model:</b> the biggest AI models, sold by cloud companies. The tiny models are measured against one.</li>
+      <li><b>Lane:</b> one repeated job, such as sorting commit messages. A lane is moved to a tiny model only if it passes its bar.</li>
+      <li><b>Witness, or mutation gate:</b> a tool that breaks code on purpose, one small change at a time. If the tests still pass, the tests were not really testing it.</li>
+      <li><b>Seal:</b> a hash that freezes the code, the records and the pass marks before a run is made.</li>
+      <li><b>Receipt:</b> a number plus the record it came from, which anyone can check again.</li>
+      <li><b>DSI and GEP:</b> terms from Gary W. Floyd’s papers. Distributed Synthetic Intelligence puts the intelligence in a surface of checked facts, not in one model. The Guided Entropy Principle uses a measure of disorder to decide what to do next.</li>
+      <li><b>BES:</b> a behavioural signature: how an account normally acts, so that a stolen key used oddly can be refused.</li>
+      <li><b>BlockArray:</b> a three-dimensional grid of femtos, from Thomas Frumkin’s white paper. Not built.</li>
+    </ul></div></details>
+  </div>
+</section>
+
+<section class="pad" id="cube">
+  <div class="wrap">
+    <p class="kline reveal">How it works<i class="sep"></i>the body</p>
+    <h2 class="claim reveal">The body is a <em>cube.</em></h2>
+    <p class="lede reveal">Eight corners, twelve wires, one gate at the centre: a real build’s cube. Drag it; click a corner.</p>
+    <div class="glass reveal">
+      <h3>The real cube, turning</h3>
+            <canvas id="cubeCanvas" role="img" aria-label="The femto-cube drawn as a cube: eight named corners, twelve wires, and a gate at the centre."></canvas>
+      <div class="key"><span><i class="c1"></i>far below the cloud model</span><span><i class="c2"></i>below</span><span><i class="c3"></i>close</span><span><i class="c4"></i>plain code</span></div>
+      <div class="row" style="margin-top:14px"><button id="cubeSpin" class="btn ghost" type="button">Stop turning</button><button id="cubeDive" class="btn ghost" type="button">Dive into this corner</button></div>
+      <p class="out" id="cubeOut" aria-live="polite">Click a corner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="trace">
+  <div class="wrap">
+    <p class="kline reveal">How it works<i class="sep"></i>the tongue</p>
+    <h2 class="claim reveal">One real line, <em>traced.</em></h2>
+    <p class="lede reveal">Two small models grew a written language of dots that only the pair can read. One line of their sealed run, worked out again here.</p>
+    <div class="glass reveal">
+      <h3>“a hollow still gold ring”</h3>
+            <div class="row"><button id="traceR1" class="btn ghost" type="button">Round 1: four cells</button><button id="traceR3" class="btn primary" type="button">Round 3: three cells</button><button id="traceTable" class="btn ghost" type="button">Take the table away</button></div>
+      <div id="traceOut" aria-live="polite">Sealing now.</div>
+      <details class="fold"><summary>What the dots are, and what failed</summary><div class="in"><p>Form: Thomas Frumkin’s dot protocol. A cell is a grid of six dots, and its pattern is a number from 0 to 63. The run was sealed before it was made. It is the emergent-language build, and its own page shows where it failed: English was only 2.10 times longer than the cubes (the bar was 3), the tongue grew only 0.18 more compact (the bar was 0.5), and a cube turned on its side was never read back. Without the table, an outsider read none of the 16 meanings.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="mind">
+  <div class="wrap">
+    <p class="kline reveal">How it works<i class="sep"></i>the mind-law</p>
+    <h2 class="claim reveal">Three ideas from the papers, <em>as toys.</em></h2>
+    <p class="lede reveal">Ideas from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC, as small toys. Designs, not results: the fold, their one real test, is red.</p>
+    <div class="glass reveal">
+      <h3>1 · Which tiny model speaks?</h3>
+      <p class="hint">The most decided model speaks; the centre steps in only when things steepen. Made-up numbers.</p>
+      <div class="row"><label>The job<select id="gepTask"><option value="commit">a commit message</option><option value="brief">a project brief</option><option value="config">a configuration file</option></select></label><label>Gradient now (was 1.0)<input id="gepGrad" type="range" min="0" max="3" step="0.1" value="1.2"></label></div>
+      <div class="out" id="gepOut" aria-live="polite">Move a control.</div><details class="fold"><summary>The paper this draws on</summary><div class="in"><p>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle,” February 2026: the entropy step, and the rule of stepping in only when the gradient steepens. Also his “NEXUS — Distributed Synthetic Intelligence,” 2026: the models are specialist organs the entropy surface calls.</p></div></details>
+    </div>
+    <div class="glass reveal">
+      <h3>2 · The dream, and the waking review</h3>
+      <p class="hint">At night the bar for joining memories drops. Each join is inert until a review awake keeps it.</p>
+      <div class="row"><button id="dreamGo" class="btn primary" type="button">Dream tonight</button><button id="dreamWake" class="btn ghost" type="button">Waking review</button><button id="dreamAct" class="btn ghost" type="button">Try to act on a join</button></div>
+      <div class="out" id="dreamOut" aria-live="polite">Press a button.</div>
+      <p class="out" id="dreamActOut" aria-live="polite"></p><details class="fold"><summary>The paper this draws on</summary><div class="in"><p>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “Dream State Architecture: GEP-Guided Memory Consolidation and Entropy Regulation in Artificial Consciousness Systems,” 2025: two phases, the thresholds 0.7, 0.3 and 0.5, and dreams that stay inert until a waking review. The six example memories here are made up.</p></div></details>
+    </div>
+    <div class="glass reveal">
+      <h3>3 · A check that comes first</h3>
+      <p class="hint">A hard gate, then the worst of six harms, never the average. Nothing fires unless the check says PASS.</p>
+      <div class="row"><label>Good evidence<input id="ethPos" type="range" min="0" max="1" step="0.05" value="0.9"></label><label>Worst harm<input id="ethHarm" type="range" min="0" max="1" step="0.05" value="0.2"></label><label class="chk"><input id="ethToa" type="checkbox" checked> truth, openness, accountability hold</label><label class="chk"><input id="ethKnown" type="checkbox" checked> every harm is known</label></div>
+      <div class="out" id="ethOut" aria-live="polite">Move a control.</div><details class="fold"><summary>The paper this draws on</summary><div class="in"><p>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “From GEP Stabilization to Dual-Map Ethical Reasoning,” Derivation v0.2, 2026: a negative map beside the positive one, a hard truth-openness-accountability gate, and “pending” as a verdict. The thresholds in this toy are the estate’s, not the paper’s.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="pad proof alt" id="proof">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your tab makes the whole run again, then tries to cheat the records. Nothing leaves it.</p>
+    <div class="glass reveal" style="text-align:left" id="glass"><h3>Judge the run in this tab</h3><p class="hint">It re-runs 2,000 checks and 500 nights, and compares with the record.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Try to cheat</h3><p class="hint">Lie about an organ. Rules catch contradictions; the seal catches any change.</p>
+      <div class="row"><label>Which organ<select id="cheatOrgan"><option value="fold">The composition fold</option><option value="femto">The femto</option><option value="tongue">The dot-cube tongue</option><option value="witness">Witness</option><option value="memory">Kar’s memory</option><option value="blockarray">The BlockArray</option><option value="gep">The entropy combiner</option></select></label>
+      <label>How<select id="cheatHow"><option value="hide">Hide its failures (leave the red text)</option><option value="erase">Erase them completely (count and text)</option><option value="prove">Call it proved, with no receipt</option></select></label><button id="cheat" class="btn ghost" type="button">Cheat</button></div>
+      <div class="out" id="cheatOut" aria-live="polite">Pick an organ and a lie.</div></div>
+    <details class="fold reveal" style="text-align:left;margin-inline:auto"><summary>The nine sealed claims of this page</summary><div class="in"><div class="stack" id="claimStack" style="margin-top:14px">Sealing now.</div></div></details>
+    <details class="honest reveal"><summary>What this page does — and doesn't — claim</summary><div class="in">
+      <p><b>These nine claims are about the page.</b> They say the page is honest and that its own parts do what they say. They do not say the organs work: each organ’s own record says that, in red or in green.</p>
+      <p><b>The mind-law demos are toys.</b> They show the shape of an idea. The papers they draw on are Gary W. Floyd’s; the code is the estate’s own, and is not his implementation.</p>
+      <p><b>The fold is red.</b> Five rounds found no super-additivity: the whole was only as good as its best part. A sixth round was being measured when this page was sealed. Its result is not here.</p>
+      <p><b>Some organs are private.</b> You cannot check Kar’s memory yourself. Their counts are the estate’s own records, marked private, and are not backed by a link.</p>
+      <p><b>The numbers are as of 16 December 2026.</b> Each organ’s own page is the live record; this page reads their sealed results on that date.</p>
+      <p><b>A single run is a single run.</b> The generated checks use fixed seeds, so the run is repeatable, not exhaustive.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint-sec">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Built organ by organ, <em>checked at every join.</em></h2>
+    <div id="blueprint" class="reveal">Sealing now.</div>
+    <p class="cap">Cyan: built. Red: a claim failed. Gold dashed: only a design.</p>
+    <details class="fold reveal"><summary>How this page itself is built</summary><div class="in">
+      <p>The page is one file. Its logic is eleven small kernels, each pure and total: given anything at all, it returns an answer and never throws. They are written in plain JavaScript and put into the page byte for byte; a test fails if the page and the kernels ever differ.</p>
+      <ul><li><b>organs</b> works out an organ’s status from its counts, and finds every way a record can contradict itself.</li><li><b>credit</b> holds the two credit lines word for word and refuses a model name or a private sign.</li><li><b>dots</b> is Thomas Frumkin’s dot cell, and re-derives the traced line.</li><li><b>cube</b> is the cube’s geometry: corners, edges, the far corner, nesting.</li><li><b>spine</b> hashes records with SHA-256 and chains them, so one edit breaks every link after it.</li><li><b>gep, dream, ethics</b> are the three toys.</li><li><b>cost</b> does the buyer’s sum from the buyer’s own numbers.</li><li><b>experiments</b> makes the whole sealed run, here and on the laptop, from the same code.</li><li><b>claims</b> rules on that run with bars written before it.</li></ul>
+      <p>Every kernel is mutation-gated by witness: the code is broken on purpose, one operator at a time, and the tests must notice. The gate must come out clean, with nothing set aside. A seal freezes the kernels, the records and the claims by hash before the run is made. Continuous integration re-runs all of it on a clean machine at every push.</p></div></details>
+    <details class="fold reveal"><summary>The papers and the credit, in full</summary><div class="in">
+      <p><b>Body.</b> Powered by the Konomi architecture, created by Thomas Frumkin. The cube, the femto, the block array and the dot protocol are from his white paper and his dot-protocol and hypercube notes; LIGHT is from the same architecture.</p>
+      <p><b>Mind-law.</b> The ideas below are from papers by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC, published as open defensive prior art. The estate’s builds draw on them; they are not his implementations, and the credit is not an endorsement. The Konomi architecture is used with Thomas Frumkin’s permission.</p>
+      <ul><li>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “The Laws of Entropy-Time: Rewriting Thermodynamics with the Guided Entropy Principle,” February 2026: the entropy step and the rule of stepping in only when the gradient steepens.</li><li>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind,” 2026: intelligence in the entropy surface; the models as specialist organs; ethics first and structural.</li><li>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “Dream State Architecture: GEP-Guided Memory Consolidation and Entropy Regulation in Artificial Consciousness Systems,” 2025: the two phases, the thresholds 0.7, 0.3 and 0.5, and dreams that stay inert until a waking review.</li><li>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “From GEP Stabilization to Dual-Map Ethical Reasoning,” Derivation v0.2, 2026: the negative map, the hard truth-openness-accountability gate, and “pending” as a verdict.</li><li>Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — “GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps,” 2025: behaviour as the proof of identity.</li></ul></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="adopt">
+  <div class="wrap">
+    <p class="kline reveal">Adoption</p>
+    <h2 class="claim reveal">Start with the spine, <em>then one lane.</em></h2>
+    <p class="lede reveal">One lane, one sealed bar, one trial on your hardware. Keep it only if it passes.</p>
+    <details class="fold reveal"><summary>The five steps</summary><div class="in"><ol>
+      <li><b>Pick one lane.</b> One repeated job with a right answer you can check: sorting, formatting, checking a form. Not your hardest job. You need an ordinary computer and a set of past examples with the right answers.</li>
+      <li><b>Write the bar before the run.</b> Say what counts as good enough, on your own examples, and seal it. This page’s own claims were written the same way.</li>
+      <li><b>Run the tiny model against it.</b> Keep it only if it passes. If it fails, keep the red and keep paying for the large model on that lane.</li>
+      <li><b>Let the gate send the unsure cases away.</b> When the model is not sure, the work goes to a larger model or a person, never into the output.</li>
+      <li><b>Add the next lane, then memory.</b> Each new part earns its place on a sealed record, in the same way.</li>
+    </ol></div></details>
+    <details class="fold reveal"><summary>What it does for your business, in plain words</summary><div class="in">
+      <p>It lets you move repeated, checkable AI work onto machines you own, one lane at a time, and prove each move before you make it. It gives you a record for every claim that anyone can re-run, so a result is no longer “the demo worked”. It shows you the failures first, so you never find them later.</p>
+      <p>What exists today and is checkable: the gate that tests the tests, the receipts, the written language of dot cells, the compression the records are stored in, and a small swarm that is strong on one job and weak on another. What is not built yet is stated in red or as a design on this page. The business case does not depend on the red parts.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">For the people who sign it off</p>
+    <h2 class="claim reveal">What each of you <em>gets.</em></h2>
+    <details class="fold reveal"><summary>What each role gets: CEO, CFO, COO, CTO and CISO, heads, staff, buyers</summary><div class="in"><div class="stack" style="margin-top:14px"><div class="srow rolerow"><div class="d">CEO</div><div class="nm"><b>An AI whose claims you can check</b><span>Failures come first, with their numbers. No surprise that the demo worked and the product did not.</span><details class="more"><summary>more</summary><p>The risk with company AI is trusting what nobody can re-run. Here every number has a record, every record has a hash, and every failure is kept in view. You can hand the page to a sceptic and let them press the buttons.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">CFO</div><div class="nm"><b>Your own numbers, your own sum</b><span>Part of the per-seat and cloud bill can move onto machines you own. The calculator below does the sum and says when it costs more.</span><details class="more"><summary>more</summary><p>The page has no prices of its own and knows nothing about your spend. You type what you pay for seats and for cloud work, what share could move, what the machines cost and how long they last. It adds the hours of someone running them. The saving can be negative, and then it says so.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">COO</div><div class="nm"><b>One lane at a time, with a way out</b><span>Each lane has a bar written before the trial. When a tiny model is unsure, the work goes to a larger model or a person.</span><details class="more"><summary>more</summary><p>The cube’s centre gate refuses what it cannot check: closed labels, a confidence floor, an exact re-check of configuration files. A refused answer is deferred, and it scores zero in the trial, so it never flatters the result.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">CTO · CISO</div><div class="nm"><b>Small, readable and tested by breaking it</b><span>Plain JavaScript on your own hardware, no third-party scripts, every kernel mutation-gated, every record hashed.</span><details class="more"><summary>more</summary><p>The page loads its own files and nothing else. Its kernels are pure and total, and are put into the page byte for byte. Witness breaks each one on purpose and the tests must notice. Records are hashed with SHA-256 and chained, so one edit breaks every later link. A clean machine re-runs all of it at every push.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">HEADS</div><div class="nm"><b>A lane for your repeated jobs</b><span>Measured against your own examples, with a person kept in for the cases it refuses.</span><details class="more"><summary>more</summary><p>Sorting, formatting and checking are where a tiny model can be good enough. The cube’s configuration lane scored 98.4% against the large cloud model’s 100%. Its commit lane scored 45.8% against 70.0%. Which side your job falls on is a trial, not an opinion.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">STAFF</div><div class="nm"><b>Fewer chores, and a reason for every answer</b><span>When people and the AI disagree, the record is re-run. Nobody has to win the argument.</span><details class="more"><summary>more</summary><p>The record of why the AI did a thing is kept in a form anyone can check. The people who remain spend their time on the cases the machine refuses, which are the cases that need them.</p></details></div></div>
+      <div class="srow rolerow"><div class="d">BUYING</div><div class="nm"><b>A named supplier, an open licence</b><span>AI Native Solutions supplies and supports it. MIT licence: no licence fee, and it keeps running without us.</span><details class="more"><summary>more</summary><p>Support terms and any service levels are agreed per deployment, in that deployment’s agreement. Start through the public site, www.ai-nativesolutions.com. The two bodies of work it builds on are credited in full on this page.</p></details></div></div>
+</div></div></details>
+    <div class="glass reveal">
+      <h3>The cost case, from your numbers</h3>
+      <p class="hint">Example figures: replace them with yours. The page has no prices of its own.</p>
+      <div class="row"><label>Seats<input id="cSeats" type="number" min="0" value="150"></label><label>Fee per seat<input id="cSeatFee" type="number" min="0" value="25"></label><label>Cloud units<input id="cCloud" type="number" min="0" value="2000"></label><label>Unit price<input id="cCloudPrice" type="number" min="0" step="0.1" value="3"></label></div>
+      <div class="row" style="margin-top:12px"><label>Seats moved, %<input id="cSeatShare" type="number" min="0" max="100" value="30"></label><label>Cloud moved, %<input id="cCloudShare" type="number" min="0" max="100" value="20"></label><label>Machines, once<input id="cHardware" type="number" min="0" value="8000"></label><label>Years of use<input id="cYears" type="number" min="1" value="3"></label></div>
+      <div class="row" style="margin-top:12px"><label>Hours a month<input id="cHours" type="number" min="0" value="10"></label><label>Hour cost<input id="cHourRate" type="number" min="0" value="40"></label></div>
+      <div class="out" id="costOut" aria-live="polite">Change a number.</div>
+      <p class="cap">A unit is whatever you are billed by: a million words, a thousand calls. The share that moves is the number to test, lane by lane.</p>
+    </div>
+    <details class="fold reveal"><summary>Against what you pay now: seats, cloud, hosting</summary><div class="in">
+      <p>You pay today in three places: a fee for every person who uses an AI tool, a bill for the cloud work behind it, and the hosting around both. The organism changes the second and the third for the lanes that pass: that work runs on machines you own, so its cost becomes the machines, the electricity and the hours of someone running them. It changes the first only where a seat existed to give one person access to a job that a lane now does.</p>
+      <p>What it does not change: you still pay a large cloud model for every job where a tiny model fails its bar, and today that includes the hardest lanes. On the cube’s commit lane the tiny model got 45.8% right where the large model got 70.0%. A saving that assumes otherwise is a fiction, and the calculator’s “share that moves” is the box where that honesty lives.</p>
+      <p>This page quotes no price for any seat, cloud or hosting product, because any figure typed here would be out of date and unsourced. Put your own invoices in the calculator.</p></div></details>
+    <details class="fold reveal"><summary>Security, data protection and compliance</summary><div class="in">
+      <ul><li><b>Where your data goes.</b> On this page, nowhere. It is static files with no server behind it, no analytics, no cookies and no third-party scripts. What you type into the calculator or the question box stays in your tab. After the first visit it works offline.</li><li><b>In a deployment.</b> The models run on hardware you control, so your data stays on machines you own unless you choose to connect something. A larger cloud model is used only for the lanes you leave on it, and only with the inputs you send.</li><li><b>Data protection (UK GDPR).</b> The page collects no personal data, so it has nothing to process. A deployment’s data protection position is set by where you run it and what you feed it, and is written into that deployment’s agreement.</li><li><b>Integrity.</b> Every record is hashed with SHA-256 and the organ records carry a sealed hash. Edit one and the hash no longer matches. The page lets you try.</li><li><b>Where the tiny models’ training data comes from.</b> From public, synthetic or openly licensed sources, listed on each organ’s own page. Nothing of yours is used unless you add it.</li><li><b>Supply chain.</b> No package manager, no content network, no outside code. The fonts and the crystal shader are served from the page; the fold algebra it uses is pinned by its hash.</li><li><b>Audit.</b> The record of a claim is the claim’s own receipt: the sealed bar, the run, the hash, and a clean-machine re-run. An auditor re-runs it; nobody has to be believed.</li><li><b>What it is not.</b> It carries no certificate from any outside body, and says none.</li></ul></div></details>
+    <details class="fold reveal"><summary>Deployment and roll-out</summary><div class="in">
+      <ol><li><b>Look.</b> Open this page. Press every button. Read the red.</li><li><b>Choose a lane</b> with your team: one repeated job with a checkable answer.</li><li><b>Seal the bar</b> on your own examples, before any run.</li><li><b>Run the trial</b> on your own hardware. The trial counts every case the gate refuses, so you know the rate before go-live. A pass goes live on that lane; a fail stays red and the lane stays where it was.</li><li><b>Keep the receipts.</b> Each lane carries its record. The page for your deployment looks like this one.</li><li><b>Widen</b> lane by lane. Memory and continuity come after a lane has earned its place.</li></ol>
+      <p>How long a first lane takes depends on your examples and your hardware, and is agreed in the deployment, not promised here.</p></div></details>
+    <details class="fold reveal"><summary>Ownership, support and leaving</summary><div class="in">
+      <p><b>Supplier:</b> AI Native Solutions, www.ai-nativesolutions.com. <b>Licence:</b> MIT, copyright holder Simon Gant. No licence fee. <b>Support, service levels, warranty and liability</b> are agreed per deployment, in that deployment’s agreement. <b>To report a security problem,</b> use the public site. <b>Leaving:</b> the code is yours and readable; records are plain JSON or LIGHT and the checks are re-runnable by anyone, so there is no lock-in to us. The software keeps running without us.</p></div></details>
+    <details class="fold reveal"><summary>Risks, answered straight</summary><div class="in">
+      <ul><li><b>The tiny models are not yet as good as the large ones.</b> On the cube’s hardest lane, 45.8% against 70.0%. So only the lanes that pass your own bar run locally, and the gate sends the rest away.</li><li><b>The fold does not work yet.</b> Five rounds found the whole no better than its best part. A sixth is being measured. The plan does not depend on it.</li><li><b>Much of the mind-law is design.</b> The entropy combiner, the dream state and the ethics check are not built as the papers describe. They are shown gold for that reason.</li><li><b>Some organs cannot be checked by you.</b> Kar’s memory and voice are private. Their counts are the estate’s own records and are marked private.</li><li><b>Kar’s voice is slow on a laptop.</b> Minutes an answer, not seconds.</li><li><b>A small supplier.</b> Hence the open licence and the readable code.</li><li><b>This page’s green claims are about the page.</b> They say it is honest. They do not say every organ works.</li><li><b>The credit is not an endorsement.</b> The estate’s builds draw on the papers and on the Konomi architecture. They are the estate’s own work.</li></ul></div></details>
+    <details class="fold reveal"><summary>The case for the board, on one page</summary><div class="in">
+      <p><b>The decision.</b> Whether to move repeated, checkable AI work onto machines you own, a lane at a time, on a supplier that shows its failures.</p>
+      <p><b>Why.</b> AI spend is moving from per-seat licences and a cloud bill towards machines you own, and the real risk is relying on AI claims nobody can check. The one asset here that is proved is the check itself: receipts that anyone can re-run, and a gate that tests the tests.</p>
+      <p><b>The money.</b> Your own numbers, in the calculator above. It can show a loss. Nothing is assumed for you.</p>
+      <p><b>The risk.</b> Stated above, in full, including the parts that are red.</p>
+      <p><b>The option.</b> Each red organ is a sealed test waiting for a better answer. A pass will arrive on the same page, in the same way, or it will not.</p>
+      <p><b>The ask.</b> One lane, one sealed bar, one trial, on your hardware. Start through the public site, www.ai-nativesolutions.com.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="paper">
+  <div class="wrap">
+    <p class="kline reveal">The white paper</p>
+    <h2 class="claim reveal">The idea, <em>in full.</em></h2>
+    <details class="fold reveal"><summary>Let there be light: one organism, provably (about eight minutes)</summary><div class="in">
+      <h4>Abstract</h4>
+      <p>We describe an AI system built as one organism of four parts, and a page that shows each part with the status it has earned and no other. The body is Thomas Frumkin’s Konomi architecture: models of a few kilobytes joined at the corners of a cube. The mind-law is Gary W. Floyd’s Distributed Synthetic Intelligence, which puts the intelligence in a surface of checked facts and not in a model. The self is Kar, a builder with memory. The spine is witness, which tests the tests. Some of it is built and checked, some of it is red, and the rest is design. That mixture is the result.</p>
+      <h4>1 · The problem</h4>
+      <p>Most claims about AI cannot be re-run by the person who must rely on them. A demo works, a number is quoted, and nobody can check either. The cost of that is hidden until it fails. The second problem is cost: AI work is bought per seat and per unit of cloud work, and much of it is repeated, checkable work that does not need the largest model.</p>
+      <h4>2 · The architecture</h4>
+      <p><b>Body.</b> A femto is a tiny model that does one job: the shipped ones are about 14 kilobytes, where the white paper’s femto is 4 megabytes. Femtos sit at the corners of a cube: eight corners, twelve one-step wires, a gate at the centre. Every corner is itself a cube, so the structure nests. Femtos pass meaning to each other as cells of six dots, a number from 0 to 63. LIGHT compresses the stored records.</p>
+      <p><b>Mind-law.</b> Gary W. Floyd’s Distributed Synthetic Intelligence says the intelligence lives in the entropy surface, and the models are specialist organs it calls. Three of his ideas shape this build. A combiner, from the Guided Entropy Principle, decides which femto speaks and when the centre steps in. A dream state joins memories loosely at night and keeps only what a waking review confirms. An ethics check is loaded first and structurally, so there is no filter to find and argue with.</p>
+      <p><b>Self.</b> Kar remembers across days, keeps a voice of its own, and can answer with no rented model. It is private by design.</p>
+      <p><b>Spine.</b> Witness breaks code one operator at a time and the tests must notice. Receipts hash every record. Together they mean nothing on the page has to be trusted.</p>
+      <h4>3 · What is measured, and how it came out</h4>
+      <p>Each organ is checked by claims written before the run and sealed by hash. Some passed: the nine claims about this page, the assertion store’s eleven of eleven, the compression, the tongue’s privacy and reading. Some failed, and are kept: the tiny models’ score against the large model (78.0% against a bar of 85%, five rounds), the fold (no better than its best part), the tongue’s compression and rotation, the search by codes, three of the four tests of Kar’s memory climb, two of the three of its trained memory, and one of witness’s seven.</p>
+      <h4>4 · What is design</h4>
+      <p>The BlockArray, the entropy combiner, the dream state as the paper describes it, and structural ethics are not built. The demos on this page are toys that show the shape of each idea. They are tested only to the extent that a check comes first and a dream cannot act.</p>
+      <h4>5 · Method</h4>
+      <p>Claims first, then the seal, then the run, then the gate. A seal freezes the code, the records and the claims by hash. A gate breaks the code and demands the tests notice. A failed claim is never re-tuned: it is kept, and the next attempt is a new sealed claim. This page’s claims, S1 to S9, were written the same way, and its run is repeatable in your tab.</p>
+      <h4>6 · What would change our mind</h4>
+      <p>A sealed round in which a fold of tiny models beats the best of them by the bar would turn the fold green and the combiner into a measured result. A round that again ties the vote would say the composition is not where the intelligence lives, and would count against the mind-law’s first idea. Either answer is printed on the fold’s own page.</p>
+      <h4>7 · Credit</h4>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin. The mind-law ideas are Gary W. Floyd’s: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC. The papers are listed in full under the blueprint. The estate’s own code and measurements are the estate’s.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="ask">
+  <div class="wrap">
+    <p class="kline reveal">Ask the records</p>
+    <h2 class="claim reveal">Ask the <em>records.</em></h2>
+    <div class="glass reveal"><h3>Ask in plain words</h3><p class="hint">No model: it searches the records on this page.</p><div class="row"><label>Question<input id="askQ" type="text" value="why is the fold red" style="width:min(380px,80vw)"></label><button id="askGo" class="btn primary" type="button">Search the records</button></div><div class="out" id="askOut" aria-live="polite">Ask in plain words.</div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="walk">
+  <div class="wrap">
+    <p class="kline reveal">The buyer walk</p>
+    <h2 class="claim reveal">Read cold, <em>and fixed.</em></h2>
+    <p class="cap" id="walkLine">Sealing now.</p>
+    <details class="fold reveal"><summary>Every point the readers found, and what was done</summary><div class="in"><ul id="walkList">Sealing now.</ul></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Let there be light</div><div class="fnote">Built by Kar<i class="sep"></i>MIT licence (holder Simon Gant)<i class="sep"></i>supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>Mind-law ideas credited to Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*DATA*/
+
+/*APP*/
+</script>
+</body>
+</html>
