@@ -77,7 +77,7 @@ function render() {
   const g = DATA.gates;
   $('gateLine').innerHTML = g ? `${n0(g.killed)} of ${n0(g.total)} mutants killed over ${Object.keys(g.files).length} gated files; ${g.clean ? 'every gate clean, nothing baselined' : 'NOT CLEAN'}.` : 'The mutation gate is sealing now.';
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length, roll = ORGANS.rollup(organs);
-  $('facet').innerHTML = `${roll.organs} organs<i class="sep"></i>${roll.redsKept} failures in red<i class="sep"></i>${n(true)}/${S.verdicts.length} page claims`;
+  $('facet').innerHTML = 'Each lit face is a tested claim · point at one';
   $('walkList').innerHTML = DATA.walk ? DATA.walk.points.map((p) => `<li><b>${esc(p.who)}</b> ${esc(p.found)} <span class="${p.fixed ? 'pass' : 'pend'}">${p.fixed ? 'fixed: ' : 'answered: '}${esc(p.how)}</span></li>`).join('') : '<li>The buyer walk is sealing now.</li>';
   $('walkLine').innerHTML = DATA.walk ? `${DATA.walk.points.length} points from ${DATA.walk.readers.length} readers; ${DATA.walk.points.filter((p) => p.fixed).length} fixed, the rest answered.` : 'The buyer walk is sealing now.';
   if (S.crystal) S.crystal.setFaces(faces());
