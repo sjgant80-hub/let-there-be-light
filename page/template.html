@@ -213,12 +213,13 @@ h3.layer + .stack{margin-top:14px}
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
     <p class="sub2 reveal">Your tab makes the whole run again, then tries to cheat the records. Nothing leaves it.</p>
-    <div class="glass reveal" style="text-align:left" id="glass"><h3>Judge the run in this tab</h3><p class="hint">It re-runs 2,000 checks and 500 nights, and compares with the record.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left" id="glass"><h3>Judge the run in this tab</h3><p class="hint">It re-runs 2,000 checks and 500 nights against the record.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
     <div class="glass reveal" style="text-align:left"><h3>Try to cheat</h3><p class="hint">Lie about an organ. Rules catch contradictions; the seal catches any change.</p>
       <div class="row"><label>Which organ<select id="cheatOrgan"><option value="fold">The composition fold</option><option value="femto">The femto</option><option value="tongue">The dot-cube tongue</option><option value="witness">Witness</option><option value="memory">Kar’s memory</option><option value="blockarray">The BlockArray</option><option value="gep">The entropy combiner</option></select></label>
       <label>How<select id="cheatHow"><option value="hide">Hide its failures (leave the red text)</option><option value="erase">Erase them completely (count and text)</option><option value="prove">Call it proved, with no receipt</option></select></label><button id="cheat" class="btn ghost" type="button">Cheat</button></div>
       <div class="out" id="cheatOut" aria-live="polite">Pick an organ and a lie.</div></div>
     <details class="fold reveal" style="text-align:left;margin-inline:auto"><summary>The nine sealed claims of this page</summary><div class="in"><div class="stack" id="claimStack" style="margin-top:14px">Sealing now.</div></div></details>
+    <div class="row reveal" style="justify-content:center;margin-top:18px"><button id="saveResult" class="btn primary" type="button">Save the result</button></div>
     <details class="honest reveal"><summary>What this page does — and doesn't — claim</summary><div class="in">
       <p><b>These nine claims are about the page.</b> They say the page is honest and that its own parts do what they say. They do not say the organs work: each organ’s own record says that, in red or in green.</p>
       <p><b>The mind-law demos are toys.</b> They show the shape of an idea. The papers they draw on are Gary W. Floyd’s; the code is the estate’s own, and is not his implementation.</p>

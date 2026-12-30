@@ -244,6 +244,7 @@ const ready = (async () => {
   $('rejudgeOut').innerHTML = 'Press the button: this tab will make the whole run again and compare it with the recorded one.';
   $('cheatOut').innerHTML = 'Pick an organ and a way to lie about it.';
   $('askOut').innerHTML = 'Type a question in plain words.';
+  $('saveResult').addEventListener('click', saveResult);
   $('rejudge').addEventListener('click', rejudge);
   $('cheat').addEventListener('click', cheat);
   $('askGo').addEventListener('click', ask);
@@ -269,3 +270,16 @@ const ready = (async () => {
   if (typeof navigator === 'object' && navigator.serviceWorker && typeof location === 'object' && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 window.__build = { ready, S, render, rejudge, cheat, ask };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'let-there-be-light-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
